@@ -1,7 +1,7 @@
 train:
   data:
     raw_path: data/raw/WA_Fn-UseC_-Telco-Customer-Churn.csv
-    sha256: ""            # заполнить после загрузки датасета через scripts/download_data.py
+    sha256: "88be4b93fbe0cc83421af1c503794c97c342eca914c1576db7c276e61d61358a"            # заполнить после загрузки датасета через scripts/download_data.py
     target: Churn
     id_column: customerID
     dataset_version: v1   # v1 — сырые признаки, v2 — с обработкой TotalCharges и инжинирингом
