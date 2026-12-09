@@ -1,0 +1,52 @@
+train:
+  data:
+    raw_path: data/raw/WA_Fn-UseC_-Telco-Customer-Churn.csv
+    sha256: ""            # заполнить после загрузки датасета через scripts/download_data.py
+    target: Churn
+    id_column: customerID
+    dataset_version: v1   # v1 — сырые признаки, v2 — с обработкой TotalCharges и инжинирингом
+
+  split:
+    test_size: 0.2
+    val_size: 0.2         # доля от оставшейся после test части
+    stratify: true
+    random_state: 42
+
+  preprocessing:
+    numeric_columns: [tenure, MonthlyCharges, TotalCharges]
+    fill_total_charges_zero: true   # для клиентов с tenure = 0
+    drop_columns: [customerID]
+
+  experiments:
+    - name: logreg_baseline
+      model: logistic_regression
+      params:
+        C: 1.0
+        max_iter: 1000
+        class_weight: balanced
+    - name: random_forest
+      model: random_forest
+      params:
+        n_estimators: 300
+        max_depth: 8
+        class_weight: balanced
+    - name: gradient_boosting
+      model: gradient_boosting
+      params:
+        n_estimators: 200
+        learning_rate: 0.05
+        max_depth: 3
+
+  evaluation:
+    primary_metric: roc_auc
+    secondary_metrics: [f1_positive, accuracy]
+    positive_label: "Yes"
+
+  tracking:
+    backend: mlflow
+    experiment_name: churn-prediction
+    tracking_uri: ""       # пусто — локальная папка mlruns/
+
+  artifacts:
+    model_dir: models
+    model_name: churn_model

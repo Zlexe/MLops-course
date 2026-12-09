@@ -1,0 +1,17 @@
+inference:
+  model:
+    path_env: MODEL_PATH          # путь берётся из переменной окружения
+    version_env: MODEL_VERSION    # версия возвращается в каждом ответе /predict
+    required: true                # без модели сервис не стартует
+
+  api:
+    title: Churn Prediction API
+    host: 0.0.0.0
+    port: 8000
+
+  validation:
+    max_batch_size: 1             # один клиент за запрос
+    reject_unknown_fields: true
+
+  health:
+    require_model_loaded: true
