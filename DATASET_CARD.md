@@ -5,8 +5,8 @@
 - Название: Telco Customer Churn (IBM Sample Data Sets)
 - Kaggle: `blastchar/telco-customer-churn`
 - Файл: `WA_Fn-UseC_-Telco-Customer-Churn.csv`
-- Лицензия: `<указать по странице Kaggle>`
-- Дата скачивания: `<указать дату>`
+- Лицензия: `<Data files © Original Authors>`
+- Дата скачивания: `<04.11.2026>`
 
 ## Целевая переменная
 
