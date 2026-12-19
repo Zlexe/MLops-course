@@ -12,3 +12,4 @@ mlruns/
 *.csv
 *.joblib
 .env
+*.db
