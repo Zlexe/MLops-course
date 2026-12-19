@@ -7,7 +7,6 @@ from __future__ import annotations
 
 from typing import Any
 
-import numpy as np
 import pandas as pd
 from sklearn.compose import ColumnTransformer
 from sklearn.pipeline import Pipeline
@@ -19,13 +18,16 @@ NUMERIC_COLUMNS = ["tenure", "MonthlyCharges", "TotalCharges"]
 
 
 def clean_raw(df: pd.DataFrame, fill_total_charges_zero: bool = True) -> pd.DataFrame:
-    """Приводит сырой CSV к корректным типам.
+    """Приводит данные к корректным типам.
 
-    TotalCharges в исходном файле — строка, у 11 клиентов с tenure = 0 значение пустое.
-    Пустые значения приводятся к NaN, затем заполняются нулём (клиент ещё не платил).
+    В CSV TotalCharges — строка, у 11 клиентов с tenure = 0 значение пустое.
+    В API то же поле приходит как число. Значение сначала приводится к строке,
+    поэтому функция работает и с CSV, и с JSON-запросом.
     """
     out = df.copy()
-    out["TotalCharges"] = pd.to_numeric(out["TotalCharges"].str.strip(), errors="coerce")
+    out["TotalCharges"] = pd.to_numeric(
+        out["TotalCharges"].astype(str).str.strip(), errors="coerce"
+    )
     if fill_total_charges_zero:
         out["TotalCharges"] = out["TotalCharges"].fillna(0.0)
     out["SeniorCitizen"] = out["SeniorCitizen"].astype(str)
